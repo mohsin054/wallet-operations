@@ -2,6 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -9,6 +10,8 @@ async function bootstrap() {
   app.enableCors();
 
   app.setGlobalPrefix('api/v1');
+
+  app.useGlobalFilters(new AllExceptionsFilter());
 
   app.useGlobalPipes(
     new ValidationPipe({
@@ -21,7 +24,7 @@ async function bootstrap() {
   const config = new DocumentBuilder()
     .setTitle('Wallet Operations API')
     .setDescription(
-      'Backend APIs for Wallet Operations Portal Assessment',
+      'Backend APIs for Wallet Operations Portal Assessment. Success responses use { success, message, data }. Errors use { success, statusCode, message, timestamp, path }.',
     )
     .setVersion('1.0')
     .build();
