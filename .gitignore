@@ -16,9 +16,12 @@ dist/
 .next/
 coverage/
 
-# IDE
+# IDE / editor tooling (keep out of public repo)
 .vscode/
 .idea/
+.cursor/
+*.canvas.tsx
+AGENTS.md
 
 # OS
 .DS_Store
