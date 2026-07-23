@@ -8,7 +8,13 @@ import {
     ParseIntPipe,
     Post,
 } from '@nestjs/common';
-import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import {
+    ApiBody,
+    ApiOperation,
+    ApiParam,
+    ApiResponse,
+    ApiTags,
+} from '@nestjs/swagger';
 import { WalletsService } from './wallets.service';
 import { CreateWalletDto } from './dto/create-wallet.dto';
 import { Wallet } from './entities/wallet.entity';
@@ -18,14 +24,28 @@ import { Wallet } from './entities/wallet.entity';
 export class WalletsController {
     constructor(private readonly walletsService: WalletsService) { }
 
-    // Get a wallet by id
+    @Get()
+    @ApiOperation({
+        summary: 'Get all wallets',
+    })
+    @ApiResponse({
+        status: 200,
+        description: 'Wallets retrieved successfully. Wrapped as { success, message, data }.',
+        type: Wallet,
+        isArray: true,
+    })
+    findAll() {
+        return this.walletsService.findAll();
+    }
+
     @Get(':id')
     @ApiOperation({
         summary: 'Get a wallet by id',
     })
+    @ApiParam({ name: 'id', type: Number })
     @ApiResponse({
         status: 200,
-        description: 'Wallet retrieved successfully',
+        description: 'Wallet retrieved successfully. Wrapped as { success, message, data }.',
         type: Wallet,
     })
     @ApiResponse({
@@ -36,16 +56,20 @@ export class WalletsController {
         return this.walletsService.findOne(id);
     }
 
-    // Create a new wallet
     @Post()
     @HttpCode(HttpStatus.CREATED)
     @ApiOperation({
         summary: 'Create a new wallet',
     })
+    @ApiBody({ type: CreateWalletDto })
     @ApiResponse({
         status: 201,
-        description: 'Wallet created successfully',
+        description: 'Wallet created successfully. Wrapped as { success, message, data }.',
         type: Wallet,
+    })
+    @ApiResponse({
+        status: 400,
+        description: 'Validation failed or user is inactive',
     })
     @ApiResponse({
         status: 404,
