@@ -1,0 +1,25 @@
+# Node Modules
+node_modules/
+
+# Logs
+logs
+*.log
+
+# Environment
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Build
+dist/
+.next/
+coverage/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
