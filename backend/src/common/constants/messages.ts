@@ -7,4 +7,7 @@ export const Messages = {
     USER_CREATED: 'User created successfully',
     USER_UPDATED: 'User updated successfully',
     WALLET_CREATED: 'Wallet created successfully',
+    WALLET_RETRIEVED: 'Wallet retrieved successfully',
+    WALLET_NOT_FOUND: 'Wallet not found',
+    WALLET_ALREADY_EXISTS: 'Wallet already exists for this user',
 };
