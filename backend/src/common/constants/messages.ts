@@ -1,9 +1,10 @@
 export const Messages = {
-
-    USER_CREATED: "User created successfully",
-
-    USER_UPDATED: "User updated successfully",
-
-    WALLET_CREATED: "Wallet created successfully"
-
-}
+    EMAIL_ALREADY_EXISTS: 'Email already exists',
+    PHONE_ALREADY_EXISTS: 'Phone already exists',
+    USER_NOT_FOUND: 'User not found',
+    USERS_RETRIEVED: 'Users retrieved successfully',
+    USER_RETRIEVED: 'User retrieved successfully',
+    USER_CREATED: 'User created successfully',
+    USER_UPDATED: 'User updated successfully',
+    WALLET_CREATED: 'Wallet created successfully',
+};
