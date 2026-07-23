@@ -7,6 +7,7 @@ import { UsersModule } from './modules/users/users.module';
 import { WalletsModule } from './modules/wallets/wallets.module';
 import { TransactionsModule } from './modules/transactions/transactions.module';
 import { ReportsModule } from './modules/reports/reports.module';
+import { DashboardModule } from './modules/dashboard/dashboard.module';
 
 @Module({
   imports: [
@@ -14,6 +15,7 @@ import { ReportsModule } from './modules/reports/reports.module';
     WalletsModule,
     TransactionsModule,
     ReportsModule,
+    DashboardModule,
     ConfigModule.forRoot({
       isGlobal: true,
     }),
