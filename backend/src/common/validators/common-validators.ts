@@ -1,22 +1,39 @@
 import { applyDecorators } from '@nestjs/common';
-import { IsEmail, IsNotEmpty, IsString, Matches, MaxLength, ValidationOptions } from 'class-validator';
+import { Transform } from 'class-transformer';
+import {
+  IsEmail,
+  IsNotEmpty,
+  IsString,
+  Matches,
+  MaxLength,
+  ValidationOptions,
+} from 'class-validator';
 
 export const PAKISTANI_MOBILE_REGEX = /^03\d{9}$/;
 
 export function IsValidEmail(validationOptions?: ValidationOptions) {
   return applyDecorators(
+    Transform(({ value }) =>
+      typeof value === 'string' ? value.trim().toLowerCase() : value,
+    ),
     IsString(),
     IsNotEmpty(),
     MaxLength(150),
-    IsEmail({}, {
-      message: 'email must be a valid email address',
-      ...validationOptions,
-    }),
+    IsEmail(
+      {},
+      {
+        message: 'email must be a valid email address',
+        ...validationOptions,
+      },
+    ),
   );
 }
 
 export function IsPakistaniPhone(validationOptions?: ValidationOptions) {
   return applyDecorators(
+    Transform(({ value }) =>
+      typeof value === 'string' ? value.trim() : value,
+    ),
     IsString(),
     IsNotEmpty(),
     MaxLength(20),

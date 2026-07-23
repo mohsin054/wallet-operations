@@ -10,4 +10,15 @@ export const Messages = {
     WALLET_RETRIEVED: 'Wallet retrieved successfully',
     WALLET_NOT_FOUND: 'Wallet not found',
     WALLET_ALREADY_EXISTS: 'Wallet already exists for this user',
+    WALLET_NOT_ACTIVE: 'Wallet is not active',
+    USER_INACTIVE: 'User is inactive',
+    CREDIT_SUCCESS: 'Wallet credited successfully',
+    DEBIT_SUCCESS: 'Wallet debited successfully',
+    TRANSACTIONS_RETRIEVED: 'Transactions retrieved successfully',
+    INSUFFICIENT_BALANCE: 'Insufficient balance',
+    REFERENCE_ID_CONFLICT:
+        'referenceId already used with different transaction details',
+    DAILY_SUMMARY_RETRIEVED: 'Daily summary retrieved successfully',
+    DASHBOARD_SUMMARY_RETRIEVED: 'Dashboard summary retrieved successfully',
+    WALLETS_RETRIEVED: 'Wallets retrieved successfully',
 };
